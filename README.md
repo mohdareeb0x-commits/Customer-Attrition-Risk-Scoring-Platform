@@ -1,6 +1,5 @@
 # ML-Powered Customer Attrition Risk Scoring Platform
 
-A web application for predicting customer churn (attrition) risk using trained XGBoost models. Supports single-customer form predictions and batch CSV uploads with validation, summary statistics, and downloadable results.
 
 **Developer:** Mohd Areeb
 
