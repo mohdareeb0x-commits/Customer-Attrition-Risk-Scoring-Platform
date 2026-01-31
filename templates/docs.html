@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>Documentation - Customer Attrition Risk Scoring</title>
+    <link rel="icon" type="image/x-icon" href="index/assets/favicon.ico" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="index/css/styles.css" rel="stylesheet" />
+</head>
+
+<body>
+    <!-- Responsive navbar-->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container px-5">
+            <a class="navbar-brand" href="#!"><b>ML-POWERED DECISION <br> INTELLIGENCE PLATFORM</b></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/documentation">Docs</a></li>
+                    <li class="nav-item"><a class="nav-link" aria-current="page" href="/batch">Batch Upload</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/form">Form Prediction</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header-->
+    <header class="bg-dark py-5">
+        <div class="container px-5">
+            <div class="row gx-5 justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center my-5">
+                        <h1 class="display-5 fw-bolder text-white mb-2">Documentation</h1>
+                        <p class="lead text-white-50 mb-4">API reference, request schemas, and model details for the
+                            Customer Attrition Risk Scoring platform.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Documentation content-->
+    <section class="py-5">
+        <div class="container px-5">
+            <div class="row gx-5 justify-content-center">
+                <div class="col-lg-10">
+                    <h2 class="fw-bolder mb-4">Overview</h2>
+                    <p class="lead mb-4">This platform provides ML-powered customer churn (attrition) risk scoring. You
+                        can run single predictions via a form or batch predictions by uploading a CSV. Two model
+                        versions (v1 and v2) are available.</p>
+
+                    <h2 class="fw-bolder mb-3 mt-5">API Endpoints</h2>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h3 class="h5 fw-bolder text-primary">POST /form/predict</h3>
+                            <p class="mb-2">Single prediction from JSON body. Returns churn probability and attrition
+                                level.</p>
+                            <p class="mb-0 small text-muted">Content-Type: application/json</p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h3 class="h5 fw-bolder text-primary">POST /batch/predict-download</h3>
+                            <p class="mb-2">Batch prediction: upload a CSV file and model version (form). Returns a CSV
+                                with added columns <code>ChurnProbability</code> and <code>RiskLevel</code>.</p>
+                            <p class="mb-0 small text-muted">Content-Type: multipart/form-data (file + model_version)
+                            </p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h3 class="h5 fw-bolder text-primary">GET /batch/predict-detail</h3>
+                            <p class="mb-0">Returns summary counts for the last batch run: total_records,
+                                high_risk_count, med_risk_count, low_risk_count.</p>
+                        </div>
+                    </div>
+
+                    <h2 class="fw-bolder mb-3 mt-5">Form prediction request body</h2>
+                    <p class="mb-3">JSON body for <code>POST /form/predict</code>. All fields required.</p>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered table-striped">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Type</th>
+                                    <th>Description / Constraints</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>credit_score</td>
+                                    <td>int</td>
+                                    <td>300–850</td>
+                                </tr>
+                                <tr>
+                                    <td>country</td>
+                                    <td>str</td>
+                                    <td>France, Germany, or Spain</td>
+                                </tr>
+                                <tr>
+                                    <td>gender</td>
+                                    <td>str</td>
+                                    <td>Male or Female</td>
+                                </tr>
+                                <tr>
+                                    <td>age</td>
+                                    <td>int</td>
+                                    <td>≥ 18</td>
+                                </tr>
+                                <tr>
+                                    <td>tenure</td>
+                                    <td>int</td>
+                                    <td>0–10</td>
+                                </tr>
+                                <tr>
+                                    <td>balance</td>
+                                    <td>float</td>
+                                    <td>Account balance</td>
+                                </tr>
+                                <tr>
+                                    <td>num_of_products</td>
+                                    <td>int</td>
+                                    <td>0–4</td>
+                                </tr>
+                                <tr>
+                                    <td>has_cr_card</td>
+                                    <td>int</td>
+                                    <td>0 or 1</td>
+                                </tr>
+                                <tr>
+                                    <td>is_active_member</td>
+                                    <td>int</td>
+                                    <td>0 or 1</td>
+                                </tr>
+                                <tr>
+                                    <td>estimated_salary</td>
+                                    <td>float</td>
+                                    <td>≥ 0</td>
+                                </tr>
+                                <tr>
+                                    <td>model_version</td>
+                                    <td>str</td>
+                                    <td>v1 or v2</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 class="fw-bolder mb-3 mt-5">Form prediction response</h2>
+                    <ul class="list-group mb-4">
+                        <li class="list-group-item"><strong>probability</strong> — Churn probability (0–1, 2 decimal
+                            places)</li>
+                        <li class="list-group-item"><strong>attrition</strong> — 0 = Low Risk (≤0.4), 1 = Medium Risk
+                            (0.4–0.6), 2 = High Risk (&gt;0.6)</li>
+                    </ul>
+
+                    <h2 class="fw-bolder mb-3 mt-5">Batch CSV requirements</h2>
+                    <p class="mb-2">CSV must include these columns (names and values validated):</p>
+                    <ul class="list-group mb-3">
+                        <li class="list-group-item">RowNumber, CustomerId, Surname</li>
+                        <li class="list-group-item">CreditScore (300–850), Geography (France, Germany, Spain), Gender
+                            (Male, Female)</li>
+                        <li class="list-group-item">Age (≥18), Tenure (0–10), Balance, NumOfProducts (0–4)</li>
+                        <li class="list-group-item">HasCrCard (0 or 1), IsActiveMember (0 or 1), EstimatedSalary (≥0)
+                        </li>
+                    </ul>
+                    <p class="mb-4">Output CSV adds <code>ChurnProbability</code> and <code>RiskLevel</code> (Low Risk,
+                        Medium Risk, High Risk). Invalid CSV returns a validation error.</p>
+
+                    <h2 class="fw-bolder mb-3 mt-5">About the model</h2>
+                    <p class="mb-3">The models are trained in the <code>BankChurn.ipynb</code> notebook on the Churn
+                        Modelling dataset (10,000 customers, 14 columns). The target is <strong>Exited</strong> (0 =
+                        stayed, 1 = churned). RowNumber, CustomerId, and Surname are dropped; the rest are used as
+                        features. Data is split 80/20 (train/test) with <code>random_state=42</code>.</p>
+
+                    <h3 class="h5 fw-bolder mt-4 mb-2">Preprocessing</h3>
+                    <p class="mb-2">A single <code>ColumnTransformer</code> is used for all models:</p>
+                    <ul class="list-group mb-3">
+                        <li class="list-group-item"><strong>Geography</strong> (categorical) — SimpleImputer
+                            (most_frequent) + OneHotEncoder</li>
+                        <li class="list-group-item"><strong>Gender</strong> (binary) — SimpleImputer (most_frequent) +
+                            OrdinalEncoder</li>
+                        <li class="list-group-item"><strong>Numeric</strong> (CreditScore, Age, Tenure, Balance,
+                            NumOfProducts, HasCrCard, IsActiveMember, EstimatedSalary) — SimpleImputer (mean)</li>
+                    </ul>
+                    <p class="mb-3">Both model versions use the same preprocessor inside a scikit-learn
+                        <code>Pipeline</code>. Predictions are probability-calibrated with
+                        <code>CalibratedClassifierCV</code> (method=<code>sigmoid</code>, cv=3) so that returned
+                        probabilities are better calibrated.
+                    </p>
+
+                    <h3 class="h5 fw-bolder mt-4 mb-2">Model versions</h3>
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h4 class="h6 fw-bolder">v1 — XGBRFClassifier</h4>
+                            <p class="mb-2">Random Forest–style ensemble (many trees in parallel) with XGBoost. Tuned
+                                for class imbalance with <code>scale_pos_weight ≈ 3.7</code>. Main hyperparameters:
+                                n_estimators=120, max_depth=4, learning_rate=0.05, subsample=0.7, colsample_bynode=0.5,
+                                min_child_weight=8, gamma=2, reg_alpha=0.5, reg_lambda=3.0, num_parallel_tree=40.</p>
+                            <p class="mb-0 small text-muted">Test: accuracy 0.86; churn class precision 0.69, recall
+                                0.52, F1 0.59. Cross-validation accuracy: 0.8564.</p>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h4 class="h6 fw-bolder">v2 — XGBClassifier</h4>
+                            <p class="mb-2">Standard XGBoost gradient-boosted trees with default hyperparameters. Same
+                                preprocessor and calibration as v1.</p>
+                            <p class="mb-0 small text-muted">Test: accuracy 0.87; churn class precision 0.78, recall
+                                0.47, F1 0.58. Cross-validation accuracy: 0.8612.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer-->
+    <footer class="py-5 bg-dark">
+        <div class="container px-5">
+            <p class="m-0 text-center text-white">Copyright &copy; ML-Powered Decision Intelligence Platform 2026</p>
+        </div>
+    </footer>
+
+    <!--JS-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="index/js/scripts.js"></script>
+</body>
+
+</html>
